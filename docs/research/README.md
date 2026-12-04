@@ -17,3 +17,8 @@ Rules:
 - negative findings are retained;
 - historical, synthetic, forward and Live evidence remain explicitly separated;
 - educational material is classified separately from empirical evidence and cannot authorize production or Live changes.
+
+- `KNOWLEDGE-INDEX.md` — generated structural index of Markdown knowledge files, headings and SHA-256 fingerprints.
+- `AI-INDEXING-POLICY.md` — required recurring semantic review and curation policy; documents the current provider-integration prerequisite.
+
+The structural index is refreshed by `.github/workflows/knowledge-index.yml` daily and on relevant pushes. This automation does not claim that a language model is already connected; semantic AI review remains gated on configuring a provider and credentials.
