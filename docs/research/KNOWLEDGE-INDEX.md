@@ -2,7 +2,7 @@
 
 > يُولّد هذا الملف آلياً من ملفات Markdown الموجودة في المستودع. هو فهرس بنيوي للمسارات والعناوين وبصمات المحتوى، وليس حكماً على صحة المعلومات أو صلاحيتها التداولية.
 
-- عدد الملفات المفهرسة: **86**
+- عدد الملفات المفهرسة: **87**
 - آلية التحديث: GitHub Actions عند تغيّر ملفات المعرفة، ومرة يومياً.
 - مصدر الحقيقة: الملفات الأصلية؛ هذا الفهرس لا يستبدلها.
 
@@ -580,7 +580,7 @@
 
 ### [docs/research/alpha-factory/EXECUTION-BOARD.md](../../docs/research/alpha-factory/EXECUTION-BOARD.md)
 
-- SHA-256: 6860fa5df4a703f0a7643624fa9c0bc081f95c6fbf138b463ef8677a1ef8c33c
+- SHA-256: 865a6545e18108c37eaff2df2df2de796dd237c42fb9570b9652396562da159b
 - العناوين:
   - # YATL Alpha Factory — Execution Board
   - ## Current position
@@ -1352,7 +1352,7 @@
 
 ### [docs/research/research-intake/RIE-005-GEN2-METHOD-EXTRACTION-STATUS.md](../../docs/research/research-intake/RIE-005-GEN2-METHOD-EXTRACTION-STATUS.md)
 
-- SHA-256: ad97f9217d5bbcddb53aaf5395b069c9a47c0745dae601aa1dc4ec412150c1a5
+- SHA-256: 85cd7cf02c1ed6e3c9962d8e0c06851cd125cfdc374fec22f21099327b586d2a
 - العناوين:
   - # RIE-005 — Generation-2 Method Extraction Status
   - ## Current queue state
@@ -1362,6 +1362,7 @@
   - ## GEN2-003 preregistration
   - ## GEN2-003 canonical outcome
   - ## Next allowed action
+  - ## RIE-CAND-0028 source/method assessment closeout — 2026-12-04
 
 ### [docs/research/research-intake/RIE-005-GEN2-REPRODUCTION-QUEUE.md](../../docs/research/research-intake/RIE-005-GEN2-REPRODUCTION-QUEUE.md)
 
@@ -1374,6 +1375,26 @@
   - ## Availability skip rule
   - ## Combination lock
   - ## Evidence boundary
+
+### [docs/research/research-intake/RIE-CAND-0028-METHOD-ASSESSMENT-ADDENDUM-2026-12-04.md](../../docs/research/research-intake/RIE-CAND-0028-METHOD-ASSESSMENT-ADDENDUM-2026-12-04.md)
+
+- SHA-256: 0435a133a4fed7de5b3719967a3e9162f93b4ba5ea59678160a057490ceb943e
+- العناوين:
+  - # RIE-CAND-0028 — Method Assessment Addendum 2026-12-04
+  - ## 1. Work completed
+  - ## 2. Additional methodological findings
+  - ### 2.1 Filtering, not smoothing, for any causal decision
+  - ### 2.2 State labels are not intrinsically named
+  - ### 2.3 EM local optima and degenerate fits
+  - ### 2.4 State-count testing needs calibration scrutiny
+  - ### 2.5 Regime detection is not proof of trading edge
+  - ### 2.6 Clarification on likelihood-ratio calibration
+  - ### 2.7 More states do not necessarily mean more economic regimes
+  - ## 3. Source-to-YATL decision
+  - ## 4. Required adaptation-design packet
+  - ## 5. Evidence and authorization boundary
+  - ## 6. Next authorized action
+  - ## 7. References reviewed
 
 ### [docs/STATUS.md](../../docs/STATUS.md)
 
