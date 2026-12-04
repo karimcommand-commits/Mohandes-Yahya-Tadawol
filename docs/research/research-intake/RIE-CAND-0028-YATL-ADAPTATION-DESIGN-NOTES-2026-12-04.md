@@ -398,3 +398,72 @@ Before implementation approval, reconcile the following details in one machine-r
 These are specification gaps, not evidence of a model defect. No code was run, no market data was accessed, and no performance evaluation was performed.
 
 **Current status:** WORKING DESIGN v0.4 CLARIFICATION PROPOSAL — NOT FROZEN — SYNTHETIC/SOFTWARE TEST PLAN ONLY — NO PERFORMANCE AUTHORIZATION.
+
+## 13. Synthetic verification protocol — v0.5 testability review
+
+Review of §11 identified that its ten synthetic families cover the main failure modes, but the acceptance language is not yet an executable test protocol. In particular, “recovery,” “weak separation,” “restart agreement,” and “filter delay” need explicit measurement definitions, replicate structure, and a rule preventing thresholds from being selected on the same synthetic cases used to report final acceptance.
+
+### 13.1 Separate calibration from locked confirmation
+
+Split synthetic scenarios by purpose before running any calibration:
+
+- **Calibration suite:** used only to choose numerical tolerances and engineering thresholds. Record generator version, parameter grid, seeds, and every attempted threshold.
+- **Locked confirmation suite:** a disjoint, pre-generated seed set and parameter grid, hidden from threshold selection until all thresholds and code versions are frozen. It tests whether the chosen settings generalize across the declared synthetic design envelope.
+- **Adversarial suite:** boundary and failure-injection cases whose expected outcome is explicitly UNKNOWN/REJECT/FAILURE, not successful recovery.
+
+Do not repeatedly adjust thresholds after inspecting locked-confirmation failures. Any such change creates a new protocol version and requires a newly generated locked suite. No market-derived distribution, YATL outcome, or protected dataset may be used to define any synthetic generator parameter.
+
+### 13.2 Replicates, sequence lengths, and scenario manifest
+
+For each stochastic generator configuration, use a predeclared seed list with at least 100 independent replicates in calibration and at least 100 disjoint replicates in locked confirmation. Record the exact seeds before execution. Include:
+
+- short unit-test sequences for fast deterministic software checks;
+- intermediate sequences to expose finite-sample and occupancy effects;
+- full-window-scale sequences matching the proposed 730-calendar-day hourly fit window (subject to the exact valid-row convention);
+- transition sequences with predeclared burn-in, stable segments, and transition locations.
+
+The manifest must identify K, emission variance pairs, transition matrix, initial-state distribution, sequence length, burn-in, missingness/corruption injection, seed, expected status, and the metric family applicable to that case. These values must be synthetic design parameters, not copied from market estimates.
+
+### 13.3 Operational definitions of recovery and rejection
+
+For known-state synthetic cases, evaluate fitted states only after training-only alignment. Report separately:
+
+1. **Parameter recovery:** per-state normalized variance-signature error and transition-matrix error after the permitted state permutation.
+2. **Filtered state recovery:** time-indexed filtered posterior quality against the known latent state, using a proper probabilistic score and a classification metric only as a secondary summary.
+3. **Occupancy recovery:** estimated effective occupancy versus generator occupancy.
+4. **Admissibility behavior:** proportion of replicates accepted, marked AMBIGUOUS, or rejected, broken down by scenario.
+
+For K=2 data fitted with K=3, do not require a particular duplicate-state identity. The required result is that the third state cannot be represented as a distinct, supported regime under the frozen separation/occupancy criteria; the fit must be rejected or explicitly marked unsupported/ambiguous. A nominally populated duplicate state must not pass solely because EM split one true state.
+
+For weak-separation sweeps, report acceptance and ambiguity/rejection rates as a function of the known separation parameter. The expected behavior is a predeclared transition from recoverable to ambiguous/unsupported as separation falls, not a hand-picked single cutoff after viewing results.
+
+### 13.4 Operational definitions for causal and robustness tests
+
+- **Prefix invariance:** for each timestamp t in each test sequence, compare the filtered posterior computed from the prefix ending at t with the posterior at t from the full run using identical frozen parameters and initial filtering state. Require equality within a predeclared absolute/relative numerical tolerance.
+- **Permutation invariance:** permute generator labels and initialization ordering; after training-only alignment, compare state signatures, transition matrices, and filtered posterior columns under the corresponding permutation.
+- **Recognition delay:** define the transition timestamp from the generator; define detection only by a predeclared posterior/decision rule and persistence requirement. Report median, upper quantiles, and failure-to-detect rate. Do not optimize the detection rule for trading returns.
+- **Feed corruption:** specify each injected defect's timestamp and expected invalidation interval. Assert that no output marked VALID is emitted for an affected sequence until the canonical input contract is restored and the model/filter state is rebuilt according to the frozen recovery rule.
+- **Restart stability:** compare all admissible restarts within the frozen likelihood tie band after the same training-only alignment. Report the distribution of signature and transition differences, including rejected windows; do not report only the winning restart.
+
+### 13.5 Acceptance report and threshold governance
+
+The test report must include, for every scenario and sequence length: number of replicates; acceptance/ambiguity/rejection counts; parameter and posterior error distributions; occupancy; convergence and restart statistics; covariance/transition floor activity; prefix/permutation test results; and transition-delay distributions where applicable.
+
+Before locked confirmation, freeze and version:
+- parameter-recovery tolerances;
+- posterior-score and prefix-invariance tolerances;
+- occupancy/separation and duplicate-state rules;
+- restart likelihood tie band and agreement tolerances;
+- transition-conditioning rule and matrix norm;
+- recognition-delay reporting rule;
+- numerical failure and data-invalidation expectations.
+
+A threshold is acceptable only if it is justified by the calibration suite and then passes the locked confirmation suite at the predeclared rates. Exact numeric acceptance rates and error bounds remain open until the synthetic design envelope and risk of false acceptance/rejection are documented. Do not invent a universal pass percentage without that rationale.
+
+### 13.6 Disposition and next bounded step
+
+The ten test families in §11 remain the required coverage set. This section makes their verification auditable but does not claim any test has been implemented or passed. The next permitted step is to draft a machine-readable synthetic scenario manifest and test-case matrix, then review it as design documentation. Only after that review may a separate software-only implementation proposal be considered under the execution-mode governance.
+
+No generator was run, no model was fitted, no market data was accessed, and no performance or protected-data evaluation was performed.
+
+**Current status:** WORKING DESIGN v0.5 TEST-PROTOCOL PROPOSAL — NOT FROZEN — DESIGN DOCUMENTATION ONLY — NO PERFORMANCE AUTHORIZATION.
