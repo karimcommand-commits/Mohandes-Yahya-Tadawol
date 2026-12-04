@@ -81,3 +81,57 @@ Complete the bounded 0028 YATL adaptation design in `CHAT_DIRECTOR`, first resol
 - `docs/research/alpha-factory/EXECUTION-BOARD.md`
 
 This note records the discrepancy and design issues; it does not claim that the queue files have been reconciled or that the adaptation design is complete.
+
+
+## 8. Further methodological review — emission meaning and state-count risk
+
+A focused literature review on 2026-12-04 reinforces two design constraints.
+
+### 8.1 Zero-mean covariance states are not directional bull/bear states
+
+For a Gaussian emission with state-specific covariance but a common zero mean, the state-dependent likelihood changes through dispersion and dependence structure, not through a state-specific conditional expected return. Such a model may identify volatility/correlation or risk regimes. It does not, by itself, establish directional bull/stable/bear regimes.
+
+Therefore the registry's directional bull/stable/bear wording must not be treated as source-faithful evidence. Before preregistration, explicitly choose one of:
+
+- **Source-faithful risk-regime detector:** retain zero-mean emissions and interpret states only through training-derived risk/covariance characteristics; or
+- **Directional YATL adaptation:** add state-specific conditional means (and specify whether covariance also varies), explicitly acknowledge this is a different model from the source, and account for its additional parameters and validation burden.
+
+A covariance-only state must not be assigned a directional name merely by sorting volatility or covariance statistics.
+
+### 8.2 State count is not the number of economic regimes
+
+Pohle et al. (2017) document practical pitfalls in HMM order selection, including information criteria favoring excessive states when interpretable regimes are the goal. A 2026 study further shows that additional states can compensate for restrictive/misspecified emission distributions rather than correspond to additional scientific regimes.
+
+Consequently:
+- a three-state result is not automatically evidence for three economic regimes;
+- state-count selection must be justified by the intended statistical object, not by a preferred market narrative;
+- assess state occupancy, separation, transition stability, residual/emission adequacy, and reproducibility across time windows;
+- if extra states mainly split one broad distributional pattern, prefer a simpler adequate model or a richer emission family only under a separately bounded design.
+
+### 8.3 Identifiability and practical diagnostics
+
+HMM parameter identification depends on structural conditions; label permutation is not the only possible problem. State-dependent distributions that are insufficiently distinct, weakly occupied states, or poorly conditioned transition structures can make estimates practically unstable.
+
+The design should therefore report, per training fit:
+- state occupancy and effective sample support;
+- pairwise emission separation;
+- transition-matrix rank/conditioning diagnostics where numerically meaningful;
+- near-duplicate state detection;
+- covariance eigenvalue/floor activity;
+- fit-to-fit parameter/state consistency after training-only label alignment;
+- explicit rejection/failure when a state is unsupported or indistinguishable.
+
+Do not silently merge, rename, or drop states after seeing evaluation outcomes.
+
+### 8.4 Design consequence — diagnostic first
+
+The conservative first role is **diagnostic-only**, with filtered probabilities and frozen training-derived state descriptions. Any later use as a trade-eligibility gate or exposure controller must be a separately specified candidate and must demonstrate incremental value against a frozen ungated control, while preserving opportunity and respecting all existing evidence locks.
+
+### 8.5 Additional literature reviewed
+
+- Pohle, Langrock, van Beest & Schmidt (2017), *Selecting the Number of States in Hidden Markov Models — Pitfalls, Practical Challenges and Pragmatic Solutions*: https://arxiv.org/abs/1701.08673
+- *Extra hidden states under emission misspecification in hidden Markov models* (first published 2026-10-14): https://onlinelibrary.wiley.com/doi/full/10.1111/stan.70042
+- Alexandrovich, Holzmann & Leister (2016), *Nonparametric identification and maximum likelihood estimation for hidden Markov models*: https://doi.org/10.1093/biomet/asw001
+- Renne, *Introduction to Time Series*, regime-switching chapter (label switching, local optima, degenerate fits): https://jrenne.github.io/TimeSeries_Bookdown/regime-switching.html
+
+These sources inform model specification and diagnostics only. No YATL data or performance evidence was accessed, and no performance run is authorized.
