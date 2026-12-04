@@ -346,3 +346,55 @@ Thresholds for recovery error, posterior error, recognition delay, restart agree
 This plan is for synthetic generator and software-test design only. It does not authorize downloading, reading, or fitting YATL market data; it does not authorize Development, Fresh OOS, crisis, forward, reserve, P10, or live execution work. No market-data test was run while writing this section.
 
 **Current status:** WORKING DESIGN v0.3 PROPOSAL — NOT FROZEN — SYNTHETIC/SOFTWARE TEST PLAN ONLY — NO PERFORMANCE AUTHORIZATION.
+
+## 12. Review of deterministic estimation contract — v0.4 clarification proposal
+
+A focused design review of §11 found several places where the current wording is reproducible in intent but not yet executable as a deterministic contract. The following clarifications are proposed; all numeric thresholds remain provisional and require synthetic-only calibration.
+
+### 12.1 Relative likelihood convergence
+
+Define the relative improvement at EM iteration m as:
+
+- d_m = (LL_m - LL_(m-1)) / max(1, abs(LL_(m-1)))
+
+Convergence counting may advance only when d_m is finite, non-negative within a separately specified numerical monotonicity tolerance, and strictly below 1e-8. A material likelihood decrease, non-finite value, or invalid parameter update terminates that restart as NUMERICAL_FAILURE. The 10-consecutive-iteration counter resets whenever the condition is not met. The monotonicity tolerance and treatment of round-off-sized negative changes must be fixed for the pinned numerical backend before preregistration.
+
+This removes ambiguity caused by dividing by a negative log-likelihood or by allowing a large negative change to satisfy a one-sided “below tolerance” comparison.
+
+### 12.2 Explicit variance initialization mapping
+
+For each asset a independently, calculate its pooled variance V_a on the training window only. Define standardized squared observations u_a,t = r_a,t² / V_a. For the three fixed states, initialize the asset-specific variance multipliers from the empirical quantiles of u_a at probability levels 1/6, 1/2, and 5/6, in that order; multiply each quantile by V_a to return to the asset's original return units.
+
+Apply a fixed positive lower bound consistent with the declared covariance floor. If V_a is zero/non-finite, or the quantiles collapse so that the initial state variances are numerically indistinguishable under the preregistered tolerance, reject that initialization rather than silently perturbing it. The same quantile rule is applied independently to BTC and ETH; it does not impose a shared cross-asset risk ranking.
+
+The quantile levels and collapse tolerance are provisional design choices and must be checked on synthetic recovery and weak-separation cases. If a later version uses a different initializer, it must receive a new protocol version.
+
+### 12.3 Explicit transition initialization
+
+Replace the phrase “documented diagonal persistence bias” with a fully specified parameterized construction. For each restart, initialize every transition row i with diagonal probability rho and each of the K-1 off-diagonal entries with (1-rho)/(K-1), before the declared probability-floor and normalization steps.
+
+Use one fixed rho value for all restarts and all training windows under a protocol version. Its numeric value must be selected and frozen from synthetic-only tests; it must not vary by restart, market period, or observed outcome. The PRNG seed then governs only the predeclared randomized perturbation around this base matrix, if such perturbation is retained. If no perturbation is required, remove the PRNG draw for transitions and use the base matrix exactly, improving auditability.
+
+### 12.4 Restart tie and agreement rule
+
+Define the likelihood tie band as an absolute difference in training log-likelihood no greater than a predeclared epsilon_LL from the best admissible restart. Within that band, align states using the training-only canonicalization rule in §10.1, then compare:
+
+- the maximum absolute difference across the six normalized variance-signature components (three states × two assets); and
+- the maximum absolute difference across the nine transition-matrix entries after the same state permutation is applied to rows and columns.
+
+If either difference exceeds its synthetic-calibrated tolerance for any pair of top-tied fits, classify the window RESTART_UNSTABLE. Do not select one fit by restart index or by its downstream outputs. Exact epsilon_LL and both agreement tolerances remain to be calibrated and frozen using synthetic data only.
+
+### 12.5 Contract consistency checks
+
+Before implementation approval, reconcile the following details in one machine-readable protocol packet:
+
+- whether the random transition perturbation is retained or removed;
+- exact rho, probability-floor ordering, and row-normalization sequence;
+- covariance-floor application point in each M-step and the definition of “persistent” activation;
+- numerical definition of transition conditioning and the matrix norm used;
+- exact likelihood monotonicity tolerance and convergence counter behavior;
+- exact serialization precision and deterministic-backend/version requirements.
+
+These are specification gaps, not evidence of a model defect. No code was run, no market data was accessed, and no performance evaluation was performed.
+
+**Current status:** WORKING DESIGN v0.4 CLARIFICATION PROPOSAL — NOT FROZEN — SYNTHETIC/SOFTWARE TEST PLAN ONLY — NO PERFORMANCE AUTHORIZATION.
