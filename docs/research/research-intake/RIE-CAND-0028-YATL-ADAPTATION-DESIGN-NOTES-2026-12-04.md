@@ -211,3 +211,79 @@ Passing software tests establishes implementation integrity only. It does not es
 The following must remain open until separately justified and frozen: canonical venue/data source; exact candle-finalization and late-data policy; training-window length and warm-up; refit schedule; minimum occupancy/separation thresholds; restart budget and numerical tolerances; sensitivity-model handling; and whether a later, separately governed candidate should test any eligibility-gate role.
 
 **Current status remains:** WORKING DESIGN v0.1 — NOT FROZEN — NO PERFORMANCE AUTHORIZATION — DIAGNOSTIC ONLY.
+
+
+## 10. Resolution of the four open design issues — v0.2 working proposal
+
+This section resolves the four review findings into explicit defaults. It remains a working specification, not a frozen preregistration. The choices below authorize documentation and later software-only test design; they do not authorize market-data fitting, Development evaluation, or performance runs.
+
+### 10.1 State descriptions: preserve the two-asset risk signature
+
+The scalar sum-of-variances ordering proposed in §9.5 is withdrawn as the semantic labeling rule because it can conceal offsetting BTC/ETH risk profiles.
+
+For each fitted state k, retain the ordered variance pair:
+
+- q_BTC,k = σ²_BTC,k / V_BTC,train
+- q_ETH,k = σ²_ETH,k / V_ETH,train
+
+where each V_asset,train is the corresponding pooled variance calculated on that fit's training window only. These ratios are descriptive normalization values, not extra model inputs.
+
+Canonical state IDs are assigned deterministically by lexicographic ordering of (q_BTC,k, q_ETH,k), using a preregistered numerical tie tolerance. IDs are identifiers only; they do not imply an economic rank.
+
+Semantic descriptions use the two-dimensional signature:
+- lower dispersion on both assets only when both ratios are lower than the comparison state's ratios beyond the frozen tolerance;
+- higher dispersion on both assets only when both are higher beyond tolerance;
+- otherwise describe the state as a mixed BTC/ETH risk profile and do not force it into a single low-to-high ladder.
+
+Store the two ratios and the raw variances with every model version. If states cannot be separated reproducibly under the eventual synthetic-test-calibrated tolerance, mark the state interpretation AMBIGUOUS and the model output UNKNOWN rather than forcing labels. No Bull/Bear/Stable names are permitted for this zero-mean model.
+
+### 10.2 Canonical data source and candle integrity
+
+Proposed canonical source: Binance Spot public market-data candles for BTCUSDT and ETHUSDT, with no account credentials, trading endpoints, order permissions, or private account data. This is a data-source choice only; it does not authorize API-key creation or exchange interaction.
+
+Contract:
+- interval: 1h; timestamps normalized to UTC;
+- one venue only; no cross-venue aggregation, silent source substitution, or forward filling;
+- use only exchange-finalized candles; a candle is eligible only after its close boundary has passed and the source marks/returns it as closed;
+- align both assets on the same UTC interval; require valid closes at t and t-1 for both assets;
+- reject duplicate timestamps, non-monotonic rows, missing bars, non-finite/non-positive closes, and inconsistent interval boundaries;
+- if a historical candle is corrected or arrives late, invalidate the affected sequence and rebuild from the canonical source before producing a new model output; never revise a previously emitted timestamp silently;
+- persist source name, symbol, interval, retrieval time, candle open/close timestamps, and a content checksum in any future dataset manifest.
+
+If the canonical source cannot supply a complete and consistent history, the model status is DATA_UNAVAILABLE. Do not substitute another venue without a separately versioned design amendment. The source selection must be rechecked against the actual data contract before any future implementation; no market data was accessed for this review.
+
+### 10.3 Training window, warm-up, and refit schedule
+
+Proposed default:
+- rolling training window: the immediately preceding 730 calendar days of valid, synchronized hourly observations;
+- minimum history: the full 730-day window; otherwise status DATA_INSUFFICIENT and no fitted state output;
+- scheduled refit: once per UTC calendar month, using only observations whose hourly bars were finalized before the refit cutoff;
+- between scheduled refits, keep parameters fixed and update only the causal filtered posterior as each new finalized synchronized bar arrives;
+- no event-triggered refits, ad hoc refits, or parameter changes based on observed evaluation outcomes;
+- at month boundary, if the refit fails any admissibility check, retain no stale model as if it were current: output MODEL_FAILURE/UNKNOWN until a valid scheduled fit is available under the same frozen protocol.
+
+A 730-day rolling window is selected as a conservative initial engineering default to expose the model to multiple market conditions while keeping the estimation sample bounded; it is not claimed to be statistically optimal. Monthly refitting limits parameter churn and makes the schedule reproducible. These defaults must be challenged using synthetic regime-switching tests and software-only timing/replay tests before preregistration. Any change requires a new versioned rationale, not silent tuning.
+
+### 10.4 State support, separation, and stability gates
+
+For each training fit, calculate posterior effective occupancy N_k = sum_t P(z_t=k | x_1:t) over the training observations, and occupancy share p_k = N_k / T. A fit is inadmissible if any state has either p_k < 0.05 or N_k < 500. These are conservative provisional engineering floors, not empirically optimized thresholds; their behavior must be checked on synthetic data before freeze.
+
+Also reject or mark UNKNOWN when:
+- two states' normalized two-asset variance signatures are indistinguishable within the frozen tolerance;
+- a state is effectively unsupported, its covariance reaches the numerical floor persistently, or the transition matrix is degenerate/ill-conditioned under preregistered numerical checks;
+- independent deterministic restarts do not reproduce materially consistent state signatures and transition structure after training-only alignment;
+- a fit fails convergence or relies on regularization strongly enough to determine its state structure.
+
+Before preregistration, define numerical tolerances for signature separation, covariance-floor activity, transition conditioning, and restart consistency from synthetic recovery and failure-injection tests. Do not estimate these tolerances by maximizing any trading or validation outcome. Report state occupancy, two-asset variance signature, transition matrix, convergence diagnostics, and restart dispersion for every fit.
+
+### 10.5 Updated review disposition
+
+The four review findings now have explicit working resolutions:
+1. state descriptions use two-asset risk signatures rather than a potentially misleading scalar variance sum;
+2. Binance Spot public candles are the proposed single canonical source, with strict final-candle and missing-data rules;
+3. a 730-calendar-day rolling window and monthly UTC refit are the proposed deterministic schedule;
+4. state support and failure gates are explicit, with remaining numerical tolerances assigned to synthetic/software-only calibration.
+
+Still open before freeze: verification of the canonical source's actual candle contract; synthetic calibration of numerical tolerances and support floors; exact deterministic initialization/restart budget and convergence settings; and a complete machine-readable preregistration packet. No YATL market data, protected evidence, or performance outcomes were accessed. No model was fitted. No trading authority is granted.
+
+**Current status:** WORKING DESIGN v0.2 — NOT FROZEN — NO PERFORMANCE AUTHORIZATION — DIAGNOSTIC ONLY.
