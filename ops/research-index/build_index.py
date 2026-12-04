@@ -68,7 +68,7 @@ def main() -> None:
         lines.append("")
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text("\\n".join(lines).rstrip() + "\\n", encoding="utf-8")
+    OUTPUT.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
