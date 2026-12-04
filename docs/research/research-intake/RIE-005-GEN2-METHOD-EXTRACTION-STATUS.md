@@ -128,3 +128,18 @@ Assess `RIE-CAND-0028` source/method reproducibility.
 No performance run is authorized during source/method assessment.
 P10 remains untouched. Fresh OOS and recent reserve remain sealed.
 P11 remains locked. `LIVE_MASTER_LOCK=OFF`.
+
+
+## RIE-CAND-0028 source/method assessment closeout — 2026-12-04
+
+Status: **SOURCE/METHOD ASSESSMENT COMPLETE / YATL ADAPTATION DESIGN REQUIRED / NO PERFORMANCE RUN**.
+
+- Work unit: `RIE-0028-METHOD-REVIEW-2026-12-04`.
+- Detailed addendum: `docs/research/research-intake/RIE-CAND-0028-METHOD-ASSESSMENT-ADDENDUM-2026-12-04.md`.
+- Rechecked the existing extraction JSON against the Wiley publisher record.
+- Added causal filtered-vs-smoothed inference requirements, training-only state-label canonicalization, deterministic EM restart/failure requirements, local-optimum/degeneracy controls, and a calibration caution for HMM state-count likelihood-ratio tests.
+- Confirmed that the BTC/ETH intraday feature/exposure design is a YATL adaptation, not a direct replication of the source paper.
+- No YATL market data, Development outcomes, Fresh OOS, recent reserve, or P10 evidence were read. No performance run was performed or authorized.
+- Candidate lifecycle remains `SOURCE_METHOD_SPECIFIED_YATL_ADAPTATION_BLOCKED` until the separate adaptation design is accepted.
+
+Next authorized RIE action: bounded adaptation design in `CHAT_DIRECTOR`; no performance run. This closeout does not supersede the separate MCF-PROD-001 pre-outcome/runtime gates.

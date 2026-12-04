@@ -888,3 +888,26 @@ runner input دوباره freeze و verify شود و benchmark ثابت ۲۴ ن�
 - P10 read/write؛
 - P11؛
 - Live/order/futures/leverage/short.
+
+
+## Research checkpoint reconciliation — 2026-12-04
+
+This dated addendum supersedes the older board marker that listed RIE-CAND-0028 source/method assessment as still pending.
+
+### RIE-CAND-0028 — SOURCE/METHOD ASSESSMENT COMPLETE
+
+- Work unit: `RIE-0028-METHOD-REVIEW-2026-12-04`.
+- Record: `docs/research/research-intake/RIE-CAND-0028-METHOD-ASSESSMENT-ADDENDUM-2026-12-04.md`.
+- Current candidate state: `SOURCE_METHOD_SPECIFIED_YATL_ADAPTATION_BLOCKED`.
+- Next RIE action: bounded YATL adaptation design in `CHAT_DIRECTOR`.
+- Performance run: **NOT AUTHORIZED**.
+
+### MCF-PROD-001 — separate production research lane
+
+The accepted MCF-03/04 implementation and pre-outcome identity checkpoint remain distinct from runtime authorization. The repository checkpoint records 9,176 raw identities, 8,640 structurally valid, 1,788 blocked, and 6,852 executable candidates, with frozen ledger/neighbor/freeze hashes. Its authorization explicitly still requires repository-CI reproduction and VPS freeze materialization before Development performance. The existence of the checkpoint file alone does not prove that the VPS materialization or current binding preflight has passed.
+
+### Safety and evidence boundary
+
+PAPER / RESEARCH ONLY; `LIVE_MASTER_LOCK=OFF`; P10 remains isolated; Fresh OOS and recent reserve remain sealed; P11 remains locked. No Live, Futures, leverage, short, order endpoint, or AI direct execution is authorized.
+
+No merge is implied by this research closeout.
