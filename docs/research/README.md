@@ -9,9 +9,11 @@ Current tracks:
 - `model-lab/` — isolated external-model research critic.
 - `research-intake/` — external source provenance and candidate registry.
 - `historical-strategy-search/` — controlled Train search, sealed historical OOS and audit boundaries.
+- `market-education/` — educational notes distilled from user-provided trading-video transcripts; not validated strategy evidence.
 
 Rules:
 - research evidence never mutates an active forward-validation registration;
 - research results may create future candidate/policy versions only;
 - negative findings are retained;
-- historical, synthetic, forward and Live evidence remain explicitly separated.
+- historical, synthetic, forward and Live evidence remain explicitly separated;
+- educational material is classified separately from empirical evidence and cannot authorize production or Live changes.
