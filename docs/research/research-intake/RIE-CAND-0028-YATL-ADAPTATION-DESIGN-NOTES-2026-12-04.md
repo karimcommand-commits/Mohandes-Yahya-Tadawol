@@ -467,3 +467,39 @@ The ten test families in §11 remain the required coverage set. This section mak
 No generator was run, no model was fitted, no market data was accessed, and no performance or protected-data evaluation was performed.
 
 **Current status:** WORKING DESIGN v0.5 TEST-PROTOCOL PROPOSAL — NOT FROZEN — DESIGN DOCUMENTATION ONLY — NO PERFORMANCE AUTHORIZATION.
+
+
+## 14. Machine-readable synthetic scenario manifest — v0.1
+
+The companion file `RIE-CAND-0028-SYNTHETIC-SCENARIO-MANIFEST-v0.1.json` now records the proposed synthetic scenario matrix in machine-readable form. It is part of this working PR branch and is not merged into `main`.
+
+### 14.1 Coverage and expected dispositions
+
+The manifest enumerates ten scenario families:
+
+1. well-separated K=3 parameter recovery;
+2. K=2-generated data fitted with K=3, requiring unsupported/duplicate-state rejection;
+3. weak-separation sweep with acceptance/ambiguity/rejection tracked across a predeclared separation grid;
+4. mixed BTC/ETH risk signatures without scalar forced ordering;
+5. rare/low-occupancy state support;
+6. transition-matrix degeneracy;
+7. numerical pathology and covariance-floor domination;
+8. abrupt/gradual regime transitions and causal filter delay;
+9. missing, duplicated, stale, non-final, out-of-order, and late-corrected feed cases;
+10. label permutation and restart stability.
+
+Five cross-cutting cases specify prefix invariance, deterministic replay, training-only canonicalization, serialization parity, and no-lookahead. Every scenario includes expected status/disposition and applicable metrics; adversarial fixtures have explicit fixed seed identifiers.
+
+### 14.2 Proposed seed namespaces and sequence lengths
+
+For future stochastic synthetic execution, the manifest proposes 100 calibration replicates per configuration using integer seeds 100001–100100, and 100 disjoint locked-confirmation replicates using 200001–200100. Suite/scenario/configuration namespaces must be domain-separated so streams cannot collide. Adversarial fixtures use their individually recorded fixed seeds and versioned fixture hashes.
+
+Proposed sequence lengths are 240 hours (short), 8,760 hours (intermediate), and 17,520 hours (730-day scale). These are synthetic design inputs, not observations or estimates from market data. The manifest records example variance/transition configurations for test coverage; their adequacy and full design envelope remain subject to review before freeze.
+
+### 14.3 Freeze and execution boundary
+
+The JSON records required report fields, unresolved thresholds, and freeze gates. In particular, calibration seeds must not be reused as locked-confirmation evidence; thresholds, code, manifest hash, and confirmation namespace must be frozen before confirmation. Any post-confirmation threshold change requires a new protocol version and a new locked suite.
+
+**No synthetic generator was executed, no HMM was fitted, no software test was run, and no market or protected data was accessed while preparing this manifest.** This is documentation only and grants no performance, Development, OOS, P10, or live authorization.
+
+**Current status:** WORKING DESIGN v0.6 MANIFEST PROPOSAL — NOT FROZEN — NOT EXECUTED — NO PERFORMANCE AUTHORIZATION.
