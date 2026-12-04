@@ -44,3 +44,8 @@
 3. لا تضع رابطاً تخمينياً.
 4. عند استعادة التفريغ الكامل، أضف تاريخ الاستلام، الرابط، العنوان الأصلي، اللغة، المدة، ونص التفريغ أو مساره.
 5. علّم المكرر بمرجع الفيديو الأصلي بدلاً من إنشاء سجل جديد.
+
+| YT-034 | SMB Capital — How To Get Good At Trading (As Fast As Humanly Possible) | إتقان setup واحد، Playbook، Replay، إدارة المخاطر، مراجعة الصفقات | رابط: https://www.youtube.com/watch?v=XF1usbFkA2w ؛ وصف وفصول منشورة، التفريغ الكامل غير محفوظ |
+| YT-035 | SMB Capital — The True Formula for Profitable Trading | إدارة المخاطر، EV، مراجعة الرابحين والخاسرين، بناء Playbook | رابط: https://www.youtube.com/watch?v=YWQahVtmOnk ؛ وصف وفصول منشورة، التفريغ الكامل غير محفوظ |
+| YT-036 | SMB Capital — Psychological Mistakes Traders Make AND How To Fix Them | كسر الخطة، Journal، المراجعة الأسبوعية، التمييز بين سحب الاستراتيجية وسحب المتداول | رابط: https://www.youtube.com/watch?v=TtIqqvm0g_M ؛ وصف وفصول منشورة، التفريغ الكامل غير محفوظ |
+| YT-037 | Linda Raschke — Making a Career Day Trading | أسلوب التداول، التطور، الروتين، التنفيذ، المخاطر، دفتر التداول | رابط: https://www.youtube.com/watch?v=iOiSDHwDW3s ؛ حلقة مقابلة، ليست إثباتاً لأداء مستقبلي |
