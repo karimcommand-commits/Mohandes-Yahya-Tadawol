@@ -63,6 +63,23 @@ This is a methodological caution for adaptation, not a claim that the paper's re
 
 A model can classify historical states or improve a price forecast without adding net trading value. Any eventual strategy use must be evaluated separately against a frozen ungated control and simple baselines, with point-in-time decisions, next-bar execution, registered costs, opportunity-preservation metrics, and independent evidence gates.
 
+
+
+### 2.6 Clarification on likelihood-ratio calibration
+
+The caution above is not a blanket rejection of chi-square calibration. Giudici, Rydén & Vandekerkhove (2000) show that standard asymptotic likelihood-ratio theory can hold for HMM tests under appropriate regularity conditions. Other HMM testing problems, especially boundary restrictions and some state-number comparisons, require non-standard treatment. Therefore the exact null/alternative and identifiability conditions must be checked for the specific model comparison; neither automatic chi-square use nor automatic bootstrap substitution is justified without that check.
+
+References:
+- Giudici, Rydén & Vandekerkhove (2000), *Likelihood-ratio tests for hidden Markov models*: https://pubmed.ncbi.nlm.nih.gov/10985210/
+- Dannemann & Holzmann (2008), *Likelihood Ratio Testing for Hidden Markov Models Under Non-standard Conditions*: https://onlinelibrary.wiley.com/doi/10.1111/j.1467-9469.2007.00587.x
+- Holzmann & Schwaiger (2016), *Testing for the number of states in hidden Markov models*: https://doi.org/10.1016/j.csda.2014.06.012
+
+### 2.7 More states do not necessarily mean more economic regimes
+
+A 2026 study shows that extra HMM states can compensate for restrictive or misspecified emission distributions rather than correspond to additional scientific regimes. YATL must therefore avoid interpreting a selected state count as a count of economically distinct market regimes without a separate emission-fit and state-coherence assessment.
+
+Reference: https://onlinelibrary.wiley.com/doi/full/10.1111/stan.70042
+
 ## 3. Source-to-YATL decision
 
 The current candidate registry hypothesis includes BTCUSDT/ETHUSDT, intraday timeframes, return/realized-volatility features, and an exposure mapping. Those are YATL design choices, not direct replications of the 2020 source.
