@@ -135,3 +135,79 @@ The conservative first role is **diagnostic-only**, with filtered probabilities 
 - Renne, *Introduction to Time Series*, regime-switching chapter (label switching, local optima, degenerate fits): https://jrenne.github.io/TimeSeries_Bookdown/regime-switching.html
 
 These sources inform model specification and diagnostics only. No YATL data or performance evidence was accessed, and no performance run is authorized.
+
+
+## 9. Conservative candidate specification — v0.1 (working, not frozen)
+
+This section records a concrete default design to reduce ambiguity in the next review. It is a proposal for specification only; it does not authorize fitting, Development evaluation, or performance measurement.
+
+### 9.1 Intended statistical object and scope
+
+**Primary interpretation:** a two-asset, zero-conditional-mean risk-regime diagnostic. The latent state describes the conditional dispersion of synchronized BTC and ETH returns. It is not a directional forecast and does not issue trade instructions.
+
+**Proposed initial scope:** BTCUSDT and ETHUSDT Spot, 1-hour bars, UTC-aligned close timestamps, Long/Cash research context. Use one explicitly named canonical data source/venue in the eventual protocol; venue aggregation is not silently permitted. This preserves the candidate's two-asset scope while avoiding an unbounded multi-venue architecture.
+
+### 9.2 Observation definition
+
+For each fully closed hourly bar t, define the two-dimensional observation:
+
+- r_BTC,t = ln(C_BTC,t / C_BTC,t-1)
+- r_ETH,t = ln(C_ETH,t / C_ETH,t-1)
+- x_t = [r_BTC,t, r_ETH,t]
+
+Returns remain in decimal log-return units. Do not append future-derived labels, rolling statistics, or centered/full-sample transformations. Do not standardize using validation/test data. If a training-only transformation is later proposed, its fit/apply timestamps and frozen parameters must be specified explicitly.
+
+A row is valid only when both asset closes for t and t-1 are present, final, and aligned to the same UTC bar boundary. Do not forward-fill missing candles. Any missing, stale, duplicated, or non-final input makes the current output UNKNOWN until valid inputs and a valid fitted model are restored. The exact venue/data-quality contract remains to be specified before freeze.
+
+### 9.3 Emission and transition model
+
+**Primary source-faithful form:** K=3 as a fixed reference configuration; first-order time-homogeneous Markov transitions; zero-mean bivariate Gaussian emissions with state-specific diagonal covariance:
+
+- x_t | z_t=k ~ N(0, diag(σ²_BTC,k, σ²_ETH,k))
+- P(z_t=j | z_t-1=i) = A_ij
+
+Diagonal covariance is proposed because it matches the source paper's selected form and limits parameter count. It intentionally does not model state-specific BTC/ETH residual correlation. A full-covariance variant, state-specific means, alternate K, or additional features are separate model variants and must not be substituted silently.
+
+K=3 is a source-informed reference, not a claim that three economic regimes exist. K=2 and K=4 may be recorded only as predeclared structural sensitivity checks if later authorized; they must not be selected opportunistically by whichever gives the best trading result.
+
+### 9.4 Causal inference and output contract
+
+At decision time t, calculate the filtered posterior P(z_t=k | x_1,...,x_t) using observations available through the close of bar t only. Smoothed posteriors that condition on x_(t+1) or later are prohibited for any time-t output.
+
+The implementation must pass a prefix-invariance test: running the filter on data ending at t must produce the same time-t filtered posterior as running it on a longer series and reading the stored filtered posterior at t, subject only to documented numerical tolerance and identical frozen model parameters. Future rows must never revise a previously emitted decision-time posterior.
+
+Output fields should be limited to timestamp, model/version identifier, input-validity status, filtered state probabilities, training-derived risk-state description, and explicit status (VALID / UNKNOWN / MODEL_FAILURE). No order, exposure, or buy/sell field is part of this diagnostic candidate.
+
+### 9.5 Training-only state descriptions
+
+Resolve label permutation using training data only. For the diagonal zero-mean model, a proposed deterministic ordering is ascending total variance score σ²_BTC,k + σ²_ETH,k, described as lower-, intermediate-, and higher-dispersion states. This is a risk ordering only; it must not be called bull/bear.
+
+If two states are tied or insufficiently separated under a preregistered tolerance, do not force an arbitrary semantic label: report ambiguous ordering and mark the relevant state interpretation UNKNOWN. The alignment rule and tolerance must be frozen before any evaluation period is inspected.
+
+### 9.6 Estimation and failure handling
+
+Before any authorized fit, freeze: training-window definition, refit cadence, minimum sample support, deterministic initialization/seed derivation, bounded restart count, optimizer/convergence tolerances, iteration cap, covariance eigenvalue floor, transition-probability constraints, and tie-breaking rules.
+
+Every restart must be reproducible from recorded inputs and seed. Select among converged admissible fits by a predeclared training-only likelihood rule; never choose based on validation/test or trading outcomes. If no admissible fit converges, a state is unsupported, covariance regularization dominates, or transition estimates are numerically degenerate, return MODEL_FAILURE/UNKNOWN rather than silently falling back to a different model.
+
+The numeric choices for window length, refit cadence, minimum occupancy, restart budget, covariance floor, and convergence tolerances are intentionally **not frozen** in this note. They require a separate data-independent specification rationale and synthetic/unit-test plan before preregistration.
+
+### 9.7 Minimum non-performance verification suite
+
+Before any market-performance evaluation is even considered, a future implementation review should require:
+
+1. deterministic replay: identical input and seed produce identical parameters and filtered outputs within a fixed numerical tolerance;
+2. prefix invariance and no-lookahead tests;
+3. timestamp, duplicate, missing-candle, and non-final-candle rejection tests;
+4. synthetic recovery tests on known two-state/three-state data, including overlapping and weakly separated emissions;
+5. label-permutation alignment tests using training data only;
+6. failure tests for empty/unsupported states, singular or near-singular covariance, non-convergence, and degenerate transition matrices;
+7. serialization/reload parity and versioned output-schema tests.
+
+Passing software tests establishes implementation integrity only. It does not establish regime usefulness, incremental trading edge, or permission to access protected evaluation data.
+
+### 9.8 Explicitly deferred choices
+
+The following must remain open until separately justified and frozen: canonical venue/data source; exact candle-finalization and late-data policy; training-window length and warm-up; refit schedule; minimum occupancy/separation thresholds; restart budget and numerical tolerances; sensitivity-model handling; and whether a later, separately governed candidate should test any eligibility-gate role.
+
+**Current status remains:** WORKING DESIGN v0.1 — NOT FROZEN — NO PERFORMANCE AUTHORIZATION — DIAGNOSTIC ONLY.
