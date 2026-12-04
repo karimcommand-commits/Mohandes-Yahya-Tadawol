@@ -23,3 +23,14 @@
 
 - [YOUTUBE-RESEARCH-002-STRATEGY-ENCYCLOPEDIA.md](YOUTUBE-RESEARCH-002-STRATEGY-ENCYCLOPEDIA.md): موسوعة مدارس التداول: الاتجاه، التصحيح، الاختراق، العودة للمتوسط، النطاق، VWAP، الجلسات، الأخبار، الأزواج والموسمية.
 - [YOUTUBE-RESEARCH-003-TRADER-DEVELOPMENT.md](YOUTUBE-RESEARCH-003-TRADER-DEVELOPMENT.md): بناء Playbook ودفتر التداول، إحصاءات الأداء، الاختبار، وتصنيف الأخطاء وخطة التدريب.
+
+
+## نواة الذاكرة الموحدة
+
+- [KNOWLEDGE-CORE.md](KNOWLEDGE-CORE.md): بنية الذاكرة وقواعد المصدر والتصنيف والاسترجاع.
+- [KNOWLEDGE-INDEX.md](KNOWLEDGE-INDEX.md): بوابة موحدة تربط الفيديوهات والدروس والأبحاث والدفترين.
+- [SOURCE-REGISTER.md](SOURCE-REGISTER.md): مصدر كل دفتر وبصمة Git الأصلية ومسار النسخة المحفوظة.
+- [RECONCILIATION-REGISTER.md](RECONCILIATION-REGISTER.md): الفروقات الزمنية والحالات التي لا يجوز توحيدها قبل مراجعة أدلتها.
+- [source-records/](source-records/): النسختان الكاملتان من الدفترين، محفوظتان كما وردتا من مستودعيهما الأصليين.
+
+النسخ الأرشيفية محفوظة دون تعديل. اقرأ فهرس الذاكرة وسجل المصالحة قبل اعتماد أي حالة بيانات أو نموذج. وجود الملفات هنا لا يثبت اتصال مارد بها تلقائياً.
