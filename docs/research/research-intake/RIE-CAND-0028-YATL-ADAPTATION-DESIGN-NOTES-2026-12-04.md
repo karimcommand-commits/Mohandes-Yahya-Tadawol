@@ -503,3 +503,89 @@ The JSON records required report fields, unresolved thresholds, and freeze gates
 **No synthetic generator was executed, no HMM was fitted, no software test was run, and no market or protected data was accessed while preparing this manifest.** This is documentation only and grants no performance, Development, OOS, P10, or live authorization.
 
 **Current status:** WORKING DESIGN v0.6 MANIFEST PROPOSAL — NOT FROZEN — NOT EXECUTED — NO PERFORMANCE AUTHORIZATION.
+
+
+## 15. Causal filtering and monthly refit handoff — v0.7 design clarification
+
+Review of the v0.6 design found one material implementation gap: the model contract specifies filtered probabilities and monthly parameter refits, but does not yet fully define the prior distribution, the exact forward recursion, or how the filter state is handed from a newly fitted model into the next live observation. These choices must be deterministic and must not use smoothed probabilities.
+
+### 15.1 Proposed forward-filter equation
+
+For the fixed three-state model, let:
+
+- \\(A_{ij}=P(z_t=j\\mid z_{t-1}=i)\\) be the fitted row-stochastic transition matrix;
+- \\(v_{j,BTC}\\) and \\(v_{j,ETH}\\) be the state-specific diagonal emission variances;
+- \\(x_t=(r_{BTC,t},r_{ETH,t})\\) be the synchronized decimal log-return observation;
+- \\(\\alpha_t(j)=P(z_t=j\\mid x_{1:t},\\theta)\\) be the filtered posterior under the currently frozen parameter set \\(\\theta\\).
+
+For each valid observation, calculate the predictive state probability:
+
+\\[
+q_t(j)=\\sum_{i=1}^{3}\\alpha_{t-1}(i)A_{ij}.
+\\]
+
+The zero-mean diagonal-Gaussian log emission is:
+
+\\[
+\\ell_t(j)=-\\log(2\\pi)-\\frac{1}{2}
+\\left[
+\\log(v_{j,BTC})+\\log(v_{j,ETH})
++\\frac{r_{BTC,t}^{2}}{v_{j,BTC}}
++\\frac{r_{ETH,t}^{2}}{v_{j,ETH}}
+\\right].
+\\]
+
+Then normalize in log space:
+
+\\[
+\\log w_t(j)=\\log q_t(j)+\\ell_t(j),
+\\qquad
+\\alpha_t(j)=\\exp\\left(\\log w_t(j)-\\operatorname{LSE}_{k=1}^{3}(\\log w_t(k))\\right).
+\\]
+
+Implementation must use a deterministic log-sum-exp routine and reject non-finite intermediate values. It must not substitute a smoothed posterior, use observations after t, or silently clip invalid inputs. The equations define the intended recursion; numeric tolerances and backend/serialization details remain subject to the freeze packet in §12.5.
+
+### 15.2 Proposed deterministic initial prior
+
+At the beginning of each scheduled rolling training window, initialize the pre-observation state prior from the unique stationary distribution of the fitted transition matrix:
+
+\\[
+\\pi=\\pi A,\\qquad \\sum_{j=1}^{3}\\pi_j=1,\\qquad \\pi_j\\geq0.
+\\]
+
+Compute this distribution using a deterministic, documented numerical procedure. Verify the residual and normalization against tolerances calibrated on synthetic data. If a unique admissible stationary distribution cannot be established, classify the fit as MODEL_FAILURE/ inadmissible; do not silently fall back to a uniform prior or select a solution by implementation-dependent ordering.
+
+This is a working proposal, not a frozen choice. The exact solver, residual tolerance, and failure status must be added to the machine-readable contract before implementation approval.
+
+### 15.3 Proposed monthly refit handoff
+
+At each scheduled UTC monthly refit cutoff T:
+
+1. Select only finalized, synchronized, valid return observations inside the declared trailing 730-calendar-day training window. The exact timestamp inclusion convention at both boundaries must be frozen alongside the candle timestamp contract.
+2. Fit the new parameter set using only that window and the deterministic EM/restart rules in §§11–12.
+3. Establish the new model's stationary prior as in §15.2.
+4. Re-run the forward filter from the first observation in that training window through its final observation, using the newly fitted but now fixed parameter set. This produces the posterior at the final training observation.
+5. Publish only the endpoint posterior as the current refit handoff state. Do not publish the re-filtered historical path as if it had been generated in real time under parameters that were not yet known at those historical timestamps.
+6. Apply the next finalized observation strictly after T using the ordinary forward recursion in §15.1. Keep the fitted parameters and filter state frozen between scheduled refits.
+
+The endpoint posterior is filtered through the last available training observation; it is not a backward-smoothed estimate. This handoff makes the parameter update and state update reproducible while keeping the current output dependent only on data available by the refit cutoff.
+
+### 15.4 Invalid feed and state recovery
+
+A missing, duplicate, stale, non-final, out-of-order, non-finite, or late-corrected observation must not be skipped as though the series were contiguous. Emit UNKNOWN for the affected interval and invalidate the affected filter state. Resume VALID output only after the canonical input sequence has been restored and the active model's filter has been deterministically rebuilt from the required replay boundary under the frozen recovery policy. The exact replay boundary and correction-retention policy remain to be frozen; no forward-fill or silent candle substitution is permitted.
+
+### 15.5 Required synthetic checks before freeze
+
+The existing manifest should be extended in a later reviewed revision to cover:
+
+- stationary-prior determinism, residual checks, and failure on non-unique/invalid solutions;
+- forward-filter equality against an independent reference implementation on fixed synthetic sequences;
+- exact monthly refit handoff parity, including the endpoint posterior;
+- proof that no post-cutoff observation changes the refit endpoint output;
+- proof that re-filtered historical diagnostics are not exposed as real-time historical decisions;
+- invalid-feed invalidation and deterministic replay after restoration;
+- serialization/restart parity of the complete filter state, not only fitted parameters.
+
+No synthetic generator, HMM fit, software test, market-data request, or performance evaluation was run while preparing this clarification.
+
+**Current status:** WORKING DESIGN v0.7 CAUSAL-FILTER/HANDOFF PROPOSAL — NOT FROZEN — NOT IMPLEMENTED — NO PERFORMANCE AUTHORIZATION.
