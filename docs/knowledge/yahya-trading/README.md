@@ -20,3 +20,6 @@
 هذه المكتبة **مرجع تعليمي وصفي** وليست استراتيجية تداول معتمدة أو توصية مالية.
 
 - [YOUTUBE-RESEARCH-001.md](YOUTUBE-RESEARCH-001.md): بحث يوتيوب تأسيسي حول قراءة السوق، بنية السعر، المزاد وتدفق الأوامر، وإدارة المخاطر وقياس الأفضلية.
+
+- [YOUTUBE-RESEARCH-002-STRATEGY-ENCYCLOPEDIA.md](YOUTUBE-RESEARCH-002-STRATEGY-ENCYCLOPEDIA.md): موسوعة مدارس التداول: الاتجاه، التصحيح، الاختراق، العودة للمتوسط، النطاق، VWAP، الجلسات، الأخبار، الأزواج والموسمية.
+- [YOUTUBE-RESEARCH-003-TRADER-DEVELOPMENT.md](YOUTUBE-RESEARCH-003-TRADER-DEVELOPMENT.md): بناء Playbook ودفتر التداول، إحصاءات الأداء، الاختبار، وتصنيف الأخطاء وخطة التدريب.
