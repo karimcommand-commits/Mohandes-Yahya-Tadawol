@@ -79,3 +79,15 @@
 - بناء Playbook والتدريب وJournal: YTR-003، الأقسام 1–3.
 - قياس الأداء والاختبار والتحيزات: YTR-003، الأقسام 4–6.
 - خطة التعلم وبروتوكول إجابة مارد: YTR-003، الأقسام 8–10.
+
+
+## 11. الذاكرة الموحدة ومصادر الدفاتر
+
+- نقطة الدخول الجامعة: [KNOWLEDGE-INDEX.md](KNOWLEDGE-INDEX.md).
+- قواعد البنية والتصنيف والاسترجاع: [KNOWLEDGE-CORE.md](KNOWLEDGE-CORE.md).
+- دروس التداول 1–29: [دفتر الدروس التعليمي](source-records/TRADING-LEARNING-LOG-EDUCATION.md).
+- سجل بيانات BTCUSDT والنمذجة وWalk-forward: [دفتر البحث والتقدم التقني](source-records/TRADING-LEARNING-LOG-RESEARCH.md).
+- أصل كل نسخة وتاريخها: [SOURCE-REGISTER.md](SOURCE-REGISTER.md).
+- التعارضات الزمنية وحدود الأدلة: [RECONCILIATION-REGISTER.md](RECONCILIATION-REGISTER.md).
+
+**قاعدة:** هذه الروابط تجمع المعرفة ولا تخلط درجات الإثبات. شرح المدرب، والشرح التحريري، والفرضية، ونتيجة الاختبار تظل فئات منفصلة.
