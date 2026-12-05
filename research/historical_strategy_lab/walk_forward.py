@@ -179,6 +179,32 @@ def load_protocol(
             "HSL execution semantics differ from registration"
         )
 
+    initial_training = methodology.get("initial_training_only_range")
+    if not isinstance(initial_training, dict):
+        raise HSLImplementationError(
+            "HSL initial training range is invalid"
+        )
+    try:
+        initial_train_start = acq._iso_to_ms(
+            initial_training["start_utc"]
+        )
+        initial_train_end = acq._iso_to_ms(
+            initial_training["end_exclusive_utc"]
+        )
+    except (KeyError, TypeError, acq.AcquisitionError):
+        raise HSLImplementationError(
+            "HSL initial training range timestamps are invalid"
+        ) from None
+    hour = INTERVAL_MILLISECONDS["1h"]
+    if (
+        not initial_train_start < initial_train_end
+        or initial_train_start % hour
+        or initial_train_end % hour
+    ):
+        raise HSLImplementationError(
+            "HSL initial training range is not ordered and hour-aligned"
+        )
+
     expected = {
         "TREND_PULLBACK": (
             "1.0.0",
@@ -228,7 +254,13 @@ def load_protocol(
             raise HSLImplementationError(
                 "HSL fold timestamps are invalid"
             ) from None
-        hour = INTERVAL_MILLISECONDS["1h"]
+        if (
+            train_start != initial_train_start
+            or train_end < initial_train_end
+        ):
+            raise HSLImplementationError(
+                "HSL fold training range differs from initial training range"
+            )
         if (
             not train_start < train_end == eval_start < eval_end
             or any(
