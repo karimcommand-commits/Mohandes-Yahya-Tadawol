@@ -1,5 +1,8 @@
 import inspect
+import json
+import tempfile
 import unittest
+from unittest.mock import patch
 from decimal import Decimal
 from pathlib import Path
 
@@ -57,6 +60,67 @@ class HSL001WalkForwardTests(unittest.TestCase):
         self.assertEqual(methodology["fixed_quantity"], "0.001")
         self.assertEqual(methodology["fee_bps"], "10")
         self.assertEqual(methodology["slippage_bps"], "5")
+
+    def test_initial_training_range_is_validated_against_every_fold(self):
+        protocol, _ = hsl.load_protocol()
+        self.assertEqual(
+            protocol["methodology"]["initial_training_only_range"],
+            {
+                "start_utc": "2020-01-01T00:00:00Z",
+                "end_exclusive_utc": "2020-07-01T00:00:00Z",
+            },
+        )
+
+        invalid_cases = []
+        wrong_start = json.loads(json.dumps(protocol))
+        wrong_start["folds"][0]["training_start_utc"] = (
+            "2020-02-01T00:00:00Z"
+        )
+        invalid_cases.append(wrong_start)
+
+        short_fold = json.loads(json.dumps(protocol))
+        short_fold["folds"][0]["training_end_exclusive_utc"] = (
+            "2020-06-01T00:00:00Z"
+        )
+        short_fold["folds"][0]["evaluation_start_utc"] = (
+            "2020-06-01T00:00:00Z"
+        )
+        invalid_cases.append(short_fold)
+
+        malformed_range = json.loads(json.dumps(protocol))
+        malformed_range["methodology"]["initial_training_only_range"][
+            "start_utc"
+        ] = "not-a-timestamp"
+        invalid_cases.append(malformed_range)
+
+        unaligned_range = json.loads(json.dumps(protocol))
+        unaligned_range["methodology"]["initial_training_only_range"][
+            "start_utc"
+        ] = "2020-01-01T00:30:00Z"
+        invalid_cases.append(unaligned_range)
+
+        for invalid_protocol in invalid_cases:
+            with self.subTest(
+                initial_range=invalid_protocol["methodology"][
+                    "initial_training_only_range"
+                ],
+                first_fold=invalid_protocol["folds"][0],
+            ):
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / "protocol.json"
+                    path.write_text(
+                        json.dumps(invalid_protocol),
+                        encoding="utf-8",
+                    )
+                    with patch.object(
+                        hsl.acq,
+                        "assert_safe_runtime_path",
+                        side_effect=lambda value: value,
+                    ):
+                        with self.assertRaises(
+                            hsl.HSLImplementationError
+                        ):
+                            hsl.load_protocol(path)
 
     def test_good_candidate_passes_frozen_hsl_research_gate(self):
         protocol, _ = hsl.load_protocol()
