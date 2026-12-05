@@ -87,6 +87,21 @@ class HSL001WalkForwardTests(unittest.TestCase):
         )
         invalid_cases.append(short_fold)
 
+        wrong_later_start = json.loads(json.dumps(protocol))
+        wrong_later_start["folds"][2]["training_start_utc"] = (
+            "2020-02-01T00:00:00Z"
+        )
+        invalid_cases.append(wrong_later_start)
+
+        short_later_fold = json.loads(json.dumps(protocol))
+        short_later_fold["folds"][2]["training_end_exclusive_utc"] = (
+            "2020-06-01T00:00:00Z"
+        )
+        short_later_fold["folds"][2]["evaluation_start_utc"] = (
+            "2020-06-01T00:00:00Z"
+        )
+        invalid_cases.append(short_later_fold)
+
         malformed_range = json.loads(json.dumps(protocol))
         malformed_range["methodology"]["initial_training_only_range"][
             "start_utc"
