@@ -2,7 +2,7 @@
 
 > يُولّد هذا الملف آلياً من ملفات Markdown الموجودة في المستودع. هو فهرس بنيوي للمسارات والعناوين وبصمات المحتوى، وليس حكماً على صحة المعلومات أو صلاحيتها التداولية.
 
-- عدد الملفات المفهرسة: **88**
+- عدد الملفات المفهرسة: **89**
 - آلية التحديث: GitHub Actions عند تغيّر ملفات المعرفة، ومرة يومياً.
 - مصدر الحقيقة: الملفات الأصلية؛ هذا الفهرس لا يستبدلها.
 
@@ -31,6 +31,21 @@
   - ## 7. حدود مشروع Yahya AI Trading Lab
   - ## 8. قائمة التحقق قبل أي عملية مالية
   - ## 9. المصادر الرسمية
+
+### [docs/MARD_AGENT_MEMORY.md](../../docs/MARD_AGENT_MEMORY.md)
+
+- SHA-256: c9a8479abfc425a26f726d6ab27fc99b9316fb53d4d2f967b82fd04bb47947f8
+- العناوين:
+  - # Mard / Trading Agent Memory Bridge
+  - ## Canonical source
+  - ## Identity and separation
+  - ## YATL purpose and architecture
+  - ## Non-negotiable safety boundaries
+  - ## Research and decision discipline
+  - ## Repository status recorded in canonical documents
+  - ## Required behavior when answering trading questions
+  - ## Canonical documents inspected
+  - ## Provenance at bridge creation
 
 ### [docs/MASTER-PLAN.md](../../docs/MASTER-PLAN.md)
 
