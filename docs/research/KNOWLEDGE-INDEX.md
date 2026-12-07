@@ -34,7 +34,7 @@
 
 ### [docs/MARD_AGENT_MEMORY.md](../../docs/MARD_AGENT_MEMORY.md)
 
-- SHA-256: ac1f448df70cab53aef00b5bc7d6f3c78f07a21f274df8fd11d8a52309028ffc
+- SHA-256: 2d8acef83bd67f52dfcb738d4b6ec5630e506c2944d9135bfa904da0d9af8024
 - العناوين:
   - # Mard / Trading Agent Memory Bridge
   - ## Canonical source
@@ -46,7 +46,6 @@
   - ## Required behavior when answering trading questions
   - ## Canonical documents inspected
   - ## Provenance at bridge creation
-  - ## Local Binance archive location — 2026-12-07
 
 ### [docs/MASTER-PLAN.md](../../docs/MASTER-PLAN.md)
 
