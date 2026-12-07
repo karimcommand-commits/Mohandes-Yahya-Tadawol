@@ -90,3 +90,14 @@ The latest inspected code commit (2026-12-05) validates the HSL-001 initial trai
 - `docs/research/alpha-factory/MASS-CANONICAL-CANDIDATE-FACTORY-v1.0.md`: blob `301ae12044b38f620c5d8d8d33a9b4d5ee96ef25`
 - Latest inspected main commit: `419dcab0a9cd6a414ac713ad71be8eeb3360eaa0`
 
+
+
+## Local Binance archive location — 2026-12-07
+
+- Confirmed local Termux directory for the user's downloaded Binance Spot daily archives:
+  `~/yahya-data/failure-test`.
+- User-provided verification output for BTCUSDT 1h daily archives covering **2026-11-01 through 2026-11-30**: all 30 ZIP files printed `VERIFIED`; final counts were `DAILY VERIFIED: 30` and `FAILED: 0`.
+- The user's verification script checks the expected SHA-256 digest and then runs `zipfile.ZipFile(...).testzip()`; the displayed result therefore records both checks passing for each of the 30 files.
+- This is a **local Termux path**, not a GitHub storage path. The ZIP archives themselves have not been uploaded to this repository by this update.
+- Earlier recorded local path for related dataset/failure testing: `~/yahya-data/failure-test` (same directory; do not create a second path or assume a different archive location).
+- Do not claim these files are present in GitHub or copy them to cloud storage unless the user explicitly requests and approves that operation.
